@@ -1,0 +1,61 @@
+import { useEffect, useState } from 'react'
+import { Link, Navigate, useParams } from 'react-router-dom'
+import { ArrowLeft, ArrowRight, Check, CheckCircle2, Clock3, GraduationCap, Menu, PanelLeftClose } from 'lucide-react'
+import { allLessons, getLesson, getLessonIndex } from '../data/lessons'
+import { Brand } from '../components/Brand'
+import { Sidebar } from '../components/Sidebar'
+import { ContentRenderer } from '../components/ContentRenderer'
+import { SiteFooter } from '../components/SiteFooter'
+
+export function LessonPage({ completed, setCompleted }: { completed: string[]; setCompleted: (next: string[]) => void }) {
+  const { slug = '' } = useParams()
+  const lesson = getLesson(slug)
+  const lessonIndex = getLessonIndex(slug)
+  const isComplete = completed.includes(slug)
+  const previous = allLessons[lessonIndex - 1]
+  const next = allLessons[lessonIndex + 1]
+  const [sidebarOpen, setSidebarOpen] = useState(false)
+
+  useEffect(() => { window.scrollTo({ top: 0, behavior: 'auto' }) }, [slug])
+  if (!lesson) return <Navigate to="/" replace />
+
+  const toggleComplete = () => {
+    setCompleted(isComplete ? completed.filter((item) => item !== slug) : [...completed, slug])
+  }
+
+  return <div className="docs-shell min-h-screen">
+    <header className="docs-header">
+      <div className="flex h-[66px] items-center justify-between px-4 sm:px-6">
+        <div className="flex min-w-0 items-center gap-3"><button className="icon-button md:hidden" onClick={() => setSidebarOpen(true)} aria-label="Open lesson navigation"><Menu size={20} /></button><div className="hidden md:block"><Brand /></div><div className="md:hidden"><Brand compact /></div><span className="header-divider hidden md:block" /><span className="hidden truncate text-xs font-semibold text-slate-400 md:block">Documentation / Fundamentals</span></div>
+        <div className="flex items-center gap-3"><Link to="/" className="docs-home-link">Home</Link><a href="https://github.com/hmz98dev/exploring-networking" target="_blank" rel="noreferrer" className="docs-source-link">Source <ArrowRight size={13} /></a></div>
+      </div>
+    </header>
+    <div className="docs-layout">
+      <Sidebar activeSlug={slug} completed={completed} open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+      <main className="docs-main">
+        <div className="reading-column">
+          <div className="lesson-breadcrumb"><span>Course</span><span className="breadcrumb-slash">/</span><span>{lesson.section}</span></div>
+          <div className="lesson-heading-block">
+            <div className="mb-4 flex flex-wrap items-center gap-2"><span className="level-pill"><GraduationCap size={12} /> {lesson.level}</span><span className="read-time"><Clock3 size={12} /> {lesson.readTime}</span><span className="lesson-count">LESSON {String(lessonIndex + 1).padStart(2, '0')} / {String(allLessons.length).padStart(2, '0')}</span></div>
+            <h1>{lesson.title}</h1>
+            <p>{lesson.description}</p>
+          </div>
+          <div className="reading-divider" />
+          <ContentRenderer blocks={lesson.blocks} />
+          <section className="takeaways-card">
+            <div className="takeaways-title"><span className="takeaways-check"><Check size={16} /></span><div><span>KEY TAKEAWAYS</span><h2>What you should remember</h2></div></div>
+            <ul>{lesson.takeaways.map((item) => <li key={item}><CheckCircle2 size={15} />{item}</li>)}</ul>
+          </section>
+          <div className="completion-row"><div><strong>{isComplete ? 'Lesson completed' : 'Finished this lesson?'}</strong><p>{isComplete ? 'Your progress is saved in this browser.' : 'Mark it complete to keep track of your learning.'}</p></div><button onClick={toggleComplete} className={`complete-button ${isComplete ? 'is-complete' : ''}`}>{isComplete ? <CheckCircle2 size={16} /> : <Check size={16} />}{isComplete ? 'Completed' : 'Mark complete'}</button></div>
+          <div className="lesson-pagination">
+            {previous ? <Link to={`/learn/${previous.slug}`} className="pagination-card pagination-previous"><span><ArrowLeft size={14} /> PREVIOUS LESSON</span><strong>{previous.title}</strong></Link> : <span />}
+            {next ? <Link to={`/learn/${next.slug}`} className="pagination-card pagination-next"><span>NEXT LESSON <ArrowRight size={14} /></span><strong>{next.title}</strong></Link> : <Link to="/" className="pagination-card pagination-next"><span>COURSE FINISHED <ArrowRight size={14} /></span><strong>Back to the overview</strong></Link>}
+          </div>
+          <div className="docs-mobile-footer"><Link to="/" className="inline-flex items-center gap-2"><PanelLeftClose size={14} /> Course overview</Link><span>Exploring Networking</span></div>
+        </div>
+      </main>
+    </div>
+    <SiteFooter />
+  </div>
+}
+
