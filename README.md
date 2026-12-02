@@ -2,6 +2,8 @@
 
 A responsive, frontend-only learning site introducing computer networking fundamentals. It uses a documentation-style layout with a searchable lesson sidebar, chapter navigation, lesson progress, and a small landing page.
 
+[Open the web app on GitHub Pages](https://hmz98dev.github.io/exploring-networking/)
+
 ## Tech stack
 
 - React + TypeScript
