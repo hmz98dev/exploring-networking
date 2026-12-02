@@ -7,6 +7,7 @@ import { Sidebar } from '../components/Sidebar'
 import { ContentRenderer } from '../components/ContentRenderer'
 import { SiteFooter } from '../components/SiteFooter'
 import { LanguageSelector } from '../components/LanguageSelector'
+import { ThemeToggle } from '../components/ThemeToggle'
 import { useLanguage } from '../i18n'
 
 export function LessonPage({ completed, setCompleted }: { completed: string[]; setCompleted: (next: string[]) => void }) {
@@ -31,7 +32,7 @@ export function LessonPage({ completed, setCompleted }: { completed: string[]; s
     <header className="docs-header">
       <div className="flex h-[66px] items-center justify-between px-4 sm:px-6">
       <div className="flex min-w-0 items-center gap-3"><button className="icon-button md:hidden" onClick={() => setSidebarOpen(true)} aria-label={t('Open lesson navigation')}><Menu size={20} /></button><div className="hidden md:block"><Brand /></div><div className="md:hidden"><Brand compact /></div><span className="header-divider hidden md:block" /><span className="hidden truncate text-xs font-semibold text-slate-400 md:block">{t('Documentation / Fundamentals')}</span></div>
-      <div className="flex items-center gap-3"><LanguageSelector /><Link to="/" className="docs-home-link">{t('Home')}</Link><a href="https://github.com/hmz98dev/exploring-networking" target="_blank" rel="noreferrer" className="docs-source-link">{t('Source')} <ArrowRight size={13} /></a></div>
+      <div className="flex items-center gap-3"><LanguageSelector /><ThemeToggle /><Link to="/" className="docs-home-link">{t('Home')}</Link><a href="https://github.com/hmz98dev/exploring-networking" target="_blank" rel="noreferrer" className="docs-source-link">{t('Source')} <ArrowRight size={13} /></a></div>
       </div>
     </header>
     <div className="docs-layout">

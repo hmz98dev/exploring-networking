@@ -5,6 +5,8 @@ export type Language = "en" | "de";
 const translations = {
   en: {
     "Change language": "Change language",
+    "Switch to light mode": "Switch to light mode",
+    "Switch to dark mode": "Switch to dark mode",
     "Start learning": "Start learning",
     "A practical guide to networking fundamentals":
       "A practical guide to networking fundamentals",
@@ -86,6 +88,8 @@ const translations = {
   },
   de: {
     "Change language": "Sprache ändern",
+    "Switch to light mode": "Zum hellen Design wechseln",
+    "Switch to dark mode": "Zum dunklen Design wechseln",
     "Start learning": "Jetzt lernen",
     "A practical guide to networking fundamentals":
       "Ein praxisnaher Leitfaden zu den Grundlagen der Netzwerktechnik",

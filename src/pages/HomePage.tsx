@@ -4,6 +4,7 @@ import { getLessons, getLessonSections } from '../data/lessons'
 import { SiteFooter } from '../components/SiteFooter'
 import { Brand } from '../components/Brand'
 import { LanguageSelector } from '../components/LanguageSelector'
+import { ThemeToggle } from '../components/ThemeToggle'
 import { useLanguage } from '../i18n'
 
 export function HomePage() {
@@ -17,7 +18,7 @@ export function HomePage() {
   ]
   const firstLesson = allLessons[0]
   return <div className="home-shell">
-    <header className="home-header"><div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8"><Brand /><div className="flex items-center gap-3"><LanguageSelector /><a href="https://github.com/hmz98dev/exploring-networking" target="_blank" rel="noreferrer" className="header-github"><Github size={16} /><span className="hidden sm:inline">GitHub</span><ArrowUpRight size={13} /></a><Link to={`/learn/${firstLesson.slug}`} className="button-primary !px-4 !py-2.5">{t('Start learning')} <ArrowRight size={15} /></Link></div></div></header>
+    <header className="home-header"><div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8"><Brand /><div className="flex items-center gap-3"><LanguageSelector /><ThemeToggle /><a href="https://github.com/hmz98dev/exploring-networking" target="_blank" rel="noreferrer" className="header-github"><Github size={16} /><span className="hidden sm:inline">GitHub</span><ArrowUpRight size={13} /></a><Link to={`/learn/${firstLesson.slug}`} className="button-primary !px-4 !py-2.5">{t('Start learning')} <ArrowRight size={15} /></Link></div></div></header>
     <main>
       <section className="home-hero relative overflow-hidden">
         <div className="hero-grid" />
