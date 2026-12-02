@@ -34,6 +34,12 @@ npm run preview
 
 The static production site is generated in `dist/` and can be deployed to GitHub Pages, Netlify, Vercel, or any static web host. For GitHub Pages, configure the Vite base path if deploying from a repository subpath.
 
+### GitHub Pages deployment
+
+This repository is configured to deploy automatically to GitHub Pages whenever a commit is pushed to `master`. The workflow builds the app and deploys the `dist/` directory, including a fallback for direct links to lessons.
+
+To enable deployment, open the repository's **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. After the workflow finishes, the site is available at [https://hmz98dev.github.io/exploring-networking/](https://hmz98dev.github.io/exploring-networking/). You can monitor deployment under the repository's **Actions** tab.
+
 ## Project structure
 
 ```text

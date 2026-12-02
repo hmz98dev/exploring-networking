@@ -26,5 +26,5 @@ function AppRoutes() {
 }
 
 export default function App() {
-  return <LanguageProvider><BrowserRouter><AppRoutes /></BrowserRouter></LanguageProvider>
+  return <LanguageProvider><BrowserRouter basename={import.meta.env.BASE_URL}><AppRoutes /></BrowserRouter></LanguageProvider>
 }
