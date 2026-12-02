@@ -17,6 +17,21 @@ a { color: inherit; text-decoration: none; }
 .home-header { position: relative; z-index: 5; background: rgba(255,255,255,.9); border-bottom: 1px solid #edf0f4; backdrop-filter: blur(16px); }
 .header-github { display: inline-flex; align-items: center; gap: 7px; color: #637188; font-size: 12px; font-weight: 800; transition: color .2s; }
 .header-github:hover { color: #0b806d; }
+.language-selector { position: relative; display: inline-flex; align-items: center; }
+.language-selector-trigger { display: inline-flex; min-height: 38px; align-items: center; gap: 8px; border: 1px solid #e3e9ed; border-radius: 9px; background: #fff; padding: 0 11px; color: #526177; font-size: 12px; font-weight: 800; transition: border-color .18s,background .18s,box-shadow .18s; }
+.language-selector-trigger:hover, .language-selector-trigger[aria-expanded="true"] { border-color: #b7ddd4; background: #fbfefd; }
+.language-selector-trigger:focus-visible { outline: 2px solid #73bca9; outline-offset: 2px; }
+.language-selector-trigger > svg:first-child { color: #168a75; }
+.language-selector-chevron { color: #8793a2; transition: transform .18s ease; }
+.language-selector-chevron.is-open { transform: rotate(180deg); }
+.language-selector-menu { position: absolute; z-index: 40; top: calc(100% + 9px); right: 0; width: 218px; overflow: hidden; border: 1px solid #e4ebee; border-radius: 13px; background: #fff; padding: 7px; box-shadow: 0 16px 38px rgba(24,43,59,.16),0 3px 8px rgba(24,43,59,.06); animation: language-menu-enter .14s ease-out; transform-origin: top right; }
+.language-menu-heading { display: block; padding: 8px 10px 7px; color: #8995a4; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.language-selector-menu button { display: flex; width: 100%; min-height: 42px; align-items: center; gap: 11px; border-radius: 8px; padding: 0 10px; color: #43536a; font-size: 13px; font-weight: 700; text-align: left; transition: background .15s,color .15s; }
+.language-selector-menu button:hover, .language-selector-menu button:focus-visible { outline: none; background: #f1f8f6; color: #08715f; }
+.language-selector-menu button[aria-checked="true"] { color: #08715f; }
+.language-selector-menu button > svg { margin-left: auto; color: #0b927a; }
+.language-option-code { display: grid; width: 29px; height: 24px; place-items: center; border: 1px solid #e5eeeb; border-radius: 6px; background: #f5faf8; color: #148a76; font-family: 'DM Mono',monospace; font-size: 10px; font-weight: 500; }
+@keyframes language-menu-enter { from { opacity: 0; transform: translateY(-4px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
 .button-primary, .button-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 10px; padding: 13px 18px; font-size: 12px; font-weight: 800; transition: transform .18s ease, background .18s ease, box-shadow .18s ease; }
 .button-primary { color: #fff; background: #0b806d; box-shadow: 0 8px 18px rgba(11,128,109,.16); }
 .button-primary:hover { background: #086957; box-shadow: 0 10px 22px rgba(11,128,109,.22); transform: translateY(-1px); }
@@ -207,4 +222,103 @@ a { color: inherit; text-decoration: none; }
   .lesson-pagination { grid-template-columns: 1fr; }
   .pagination-next { align-items: flex-start; text-align: left; }
   .pagination-next span { justify-content: flex-start; }
+}
+
+@media (max-width: 640px) {
+  .home-header > div { gap: 8px; padding-right: 12px; padding-left: 12px; }
+  .home-header .header-github { display: none; }
+  .home-header .language-selector-trigger { gap: 5px; padding: 0 8px; }
+  .home-header .button-primary { gap: 6px; padding-right: 10px !important; padding-left: 10px !important; }
+  .chapter-card { min-width: 0; }
+  .chapter-card > div > div { min-width: 0; }
+  .chapter-card h3, .chapter-card p { overflow-wrap: anywhere; }
+}
+
+@media (min-width: 1280px) {
+  html { font-size: 19px; }
+
+  .brand-mark { width: 44px; height: 44px; }
+  .header-github { gap: 8px; font-size: .78rem; }
+  .language-selector-trigger { min-height: 44px; gap: 9px; padding: 0 13px; font-size: .78rem; }
+  .language-selector-trigger > svg:first-child { width: 19px; height: 19px; }
+  .language-selector-menu { width: 250px; padding: 8px; }
+  .language-menu-heading { padding: 9px 11px 8px; font-size: .68rem; }
+  .language-selector-menu button { min-height: 48px; gap: 12px; padding: 0 11px; font-size: .82rem; }
+  .language-option-code { width: 33px; height: 28px; font-size: .66rem; }
+  .button-primary, .button-secondary { gap: 10px; padding: 15px 21px; font-size: .82rem; }
+  .eyebrow-pill { gap: 10px; padding: 10px 14px; font-size: .72rem; }
+  .hero-copy { max-width: 620px; font-size: 1rem; }
+  .photo-label { font-size: .66rem; }
+  .floating-card { gap: 12px; padding: 12px 15px; }
+  .floating-card strong { font-size: .8rem; }
+  .floating-card small { font-size: .68rem; }
+  .section-kicker { font-size: .72rem; }
+  .section-copy { font-size: .88rem; }
+  .feature-card h3 { font-size: 1rem; }
+  .feature-card p { max-width: 340px; font-size: .8rem; }
+  .course-total { padding: 10px 14px; font-size: .76rem; }
+  .chapter-number { font-size: .68rem; }
+  .chapter-card h3 { font-size: 1.18rem; }
+  .chapter-card > div > div > p { font-size: .76rem; }
+  .outline-lesson { gap: 12px; padding: 11px 9px; font-size: .82rem; }
+  .docs-header { height: 74px; }
+  .docs-layout { min-height: calc(100vh - 74px); }
+  .course-sidebar { top: 74px; width: 330px; height: calc(100vh - 74px); flex-basis: 330px; }
+  .sidebar-top { padding-bottom: 18px; padding-top: 21px; }
+  .sidebar-book { width: 34px; height: 34px; }
+  .search-field { height: 46px; gap: 10px; padding: 0 12px; }
+  .search-field input { font-size: .8rem; }
+  .search-field kbd { font-size: .68rem; }
+  .lesson-nav-link { min-height: 42px; gap: 10px; padding: 8px 10px; font-size: .78rem; }
+  .lesson-nav-number { width: 20px; font-size: .68rem; }
+  .docs-home-link { font-size: .78rem; }
+  .docs-source-link { gap: 8px; padding: 10px 12px; font-size: .74rem; }
+  .reading-column { max-width: 1040px; padding-top: 54px; }
+  .lesson-breadcrumb { gap: 9px; font-size: .72rem; }
+  .lesson-heading-block { margin-top: 30px; }
+  .level-pill { gap: 6px; padding: 6px 9px; font-size: .7rem; }
+  .read-time { gap: 6px; font-size: .7rem; }
+  .lesson-count { font-size: .68rem; }
+  .lesson-heading-block h1 { font-size: clamp(2.7rem,4vw,3.8rem); }
+  .lesson-heading-block > p { max-width: 800px; margin-top: 16px; font-size: 1rem; }
+  .reading-divider { margin: 38px 0 36px; }
+  .lesson-content { font-size: 1rem; line-height: 1.85; }
+  .lesson-content > p { margin-bottom: 22px; }
+  .lesson-content h2 { margin: 38px 0 14px; font-size: 1.45rem; }
+  .lesson-content li { margin: 9px 0; }
+  .callout { gap: 14px; margin: 28px 0; padding: 18px 20px; }
+  .callout-icon { width: 35px; height: 35px; }
+  .callout strong { font-size: .88rem; }
+  .callout p { margin-top: 6px; font-size: .84rem; }
+  .code-card-head { padding: 12px 16px; font-size: .7rem; }
+  .copy-button { gap: 6px; padding: 7px 9px; font-size: .7rem; }
+  .code-card pre { padding: 18px; font-size: .78rem; }
+  .code-card > p { padding: 12px 16px; font-size: .72rem; }
+  .content-figure figcaption { gap: 6px; padding: 13px 16px; font-size: .76rem; }
+  .content-figure figcaption a { font-size: .7rem; }
+  .image-fallback { min-height: 220px; }
+  .image-fallback span { font-size: .88rem; }
+  .image-fallback small { font-size: .76rem; }
+  .lesson-content table { font-size: .8rem; }
+  .lesson-content th { font-size: .72rem; }
+  .lesson-content th, .lesson-content td { min-width: 125px; padding: 12px 14px; }
+  .steps-list li { gap: 16px; padding: 14px 0; }
+  .step-number { width: 35px; height: 35px; font-size: .68rem; }
+  .steps-list strong { font-size: .86rem; }
+  .steps-list p { margin-top: 5px; font-size: .84rem; }
+  .takeaways-card { margin-top: 42px; padding: 23px; }
+  .takeaways-check { width: 38px; height: 38px; }
+  .takeaways-title span:not(.takeaways-check) { font-size: .66rem; }
+  .takeaways-title h2 { font-size: .9rem; }
+  .takeaways-card ul { gap: 11px; margin-top: 18px; }
+  .takeaways-card li { gap: 9px; font-size: .8rem; }
+  .completion-row { margin-top: 32px; padding-bottom: 29px; }
+  .completion-row strong { font-size: .86rem; }
+  .completion-row p { margin-top: 5px; font-size: .74rem; }
+  .complete-button { gap: 8px; padding: 11px 14px; font-size: .76rem; }
+  .lesson-pagination { gap: 14px; margin-top: 28px; }
+  .pagination-card { min-height: 90px; gap: 10px; padding: 14px 16px; }
+  .pagination-card span { gap: 6px; font-size: .66rem; }
+  .pagination-card strong { font-size: .78rem; }
+  .icon-button { width: 40px; height: 40px; }
 }

@@ -1,17 +1,19 @@
 import { useState } from 'react'
 import { Check, Info, Lightbulb, AlertTriangle, ExternalLink, Copy } from 'lucide-react'
 import type { ContentBlock } from '../data/lessons'
+import { useLanguage } from '../i18n'
 
 function ImageBlock({ block }: { block: Extract<ContentBlock, { type: 'image' }> }) {
   const [failed, setFailed] = useState(false)
+  const { t } = useLanguage()
   return (
     <figure className="content-figure">
       {!failed ? <img src={block.src} alt={block.alt} loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed(true)} /> : (
-        <div className="image-fallback"><span>Image unavailable</span><small>{block.alt}</small></div>
+        <div className="image-fallback"><span>{t('Image unavailable')}</span><small>{block.alt}</small></div>
       )}
       <figcaption>
         <span>{block.caption}</span>
-        <a href={block.href} target="_blank" rel="noreferrer" title="Open image source">{block.credit} <ExternalLink size={12} /></a>
+        <a href={block.href} target="_blank" rel="noreferrer" title={t('Open image source')}>{block.credit} <ExternalLink size={12} /></a>
       </figcaption>
     </figure>
   )
@@ -19,6 +21,7 @@ function ImageBlock({ block }: { block: Extract<ContentBlock, { type: 'image' }>
 
 function CodeBlock({ block }: { block: Extract<ContentBlock, { type: 'code' }> }) {
   const [copied, setCopied] = useState(false)
+  const { t } = useLanguage()
   const copyCode = async () => {
     try {
       await navigator.clipboard.writeText(block.code)
@@ -30,7 +33,7 @@ function CodeBlock({ block }: { block: Extract<ContentBlock, { type: 'code' }> }
   }
   return (
     <div className="code-card">
-      <div className="code-card-head"><span>{block.label}</span><button onClick={copyCode} aria-label="Copy code" className="copy-button">{copied ? <Check size={14} /> : <Copy size={14} />}{copied ? 'Copied' : 'Copy'}</button></div>
+      <div className="code-card-head"><span>{block.label}</span><button onClick={copyCode} aria-label={t('Copy code')} className="copy-button">{copied ? <Check size={14} /> : <Copy size={14} />}{copied ? t('Copied') : t('Copy')}</button></div>
       <pre><code>{block.code}</code></pre>
       {block.description && <p>{block.description}</p>}
     </div>

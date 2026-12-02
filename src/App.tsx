@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { HomePage } from './pages/HomePage'
 import { LessonPage } from './pages/LessonPage'
+import { LanguageProvider } from './i18n'
 
 function AppRoutes() {
   const [completed, setCompletedState] = useState<string[]>(() => {
@@ -25,5 +26,5 @@ function AppRoutes() {
 }
 
 export default function App() {
-  return <BrowserRouter><AppRoutes /></BrowserRouter>
+  return <LanguageProvider><BrowserRouter><AppRoutes /></BrowserRouter></LanguageProvider>
 }

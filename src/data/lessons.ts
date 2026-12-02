@@ -1,3 +1,5 @@
+import { translateLesson } from './lessons.de'
+
 export type ContentBlock =
   | { type: 'paragraph'; text: string }
   | { type: 'heading'; text: string; id: string }
@@ -283,3 +285,33 @@ export const lessonSections: LessonSection[] = sectionOrder.map((title) => ({
 export const allLessons = lessons
 export const getLesson = (slug: string) => lessons.find((lesson) => lesson.slug === slug)
 export const getLessonIndex = (slug: string) => lessons.findIndex((lesson) => lesson.slug === slug)
+
+const germanSectionTitles: Record<string, string> = {
+  'Networking essentials': 'Grundlagen der Netzwerktechnik',
+  'Addressing & local delivery': 'Adressierung und lokale Übertragung',
+  'Protocols & services': 'Protokolle und Dienste',
+  'Practical networking': 'Netzwerktechnik in der Praxis',
+}
+
+const germanSectionDescriptions: Record<string, string> = {
+  'Networking essentials': 'Ein solides Grundverständnis aufbauen',
+  'Addressing & local delivery': 'Geräte identifizieren und lokal verbinden',
+  'Protocols & services': 'Kommunikation und Netzwerkdienste verstehen',
+  'Practical networking': 'Grundlagen praktisch anwenden',
+}
+
+export function getLessons(language: 'en' | 'de') {
+  return language === 'de' ? lessons.map(translateLesson) : lessons
+}
+
+export function getLessonSections(language: 'en' | 'de') {
+  const localizedLessons = getLessons(language)
+  return sectionOrder.map((title) => {
+    const localizedTitle = language === 'de' ? germanSectionTitles[title] : title
+    return {
+      title: localizedTitle,
+      description: language === 'de' ? germanSectionDescriptions[title] : title === 'Networking essentials' ? 'Build your mental model' : title === 'Addressing & local delivery' ? 'How devices are identified' : title === 'Protocols & services' ? 'How communication works' : 'Apply the fundamentals',
+      lessons: localizedLessons.filter((lesson) => lesson.section === localizedTitle),
+    }
+  })
+}
